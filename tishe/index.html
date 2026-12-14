@@ -1,0 +1,81 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Тише · 21 день</title>
+<script async defer src="https://accounts.google.com/gsi/client"></script>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f8f6f0;color:#293e35;font:16px/1.55 system-ui;padding:0 5% 60px;max-width:1240px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:22px 0}strong,h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08}strong{font-size:34px}button,textarea{font:inherit;color:inherit}button{border:0;background:transparent;cursor:pointer;padding:11px 17px;border-radius:30px;font-size:14px}button:hover{box-shadow:0 0 0 2px #91a595}button.on,.primary{background:#294c40;color:white}#login,.outline{border:1px solid #b8c1b7}small,label{font-size:13px;color:#55685e}#status{text-align:right;display:block;margin:-10px 0 16px;overflow-wrap:anywhere}article{position:relative;isolation:isolate;overflow:hidden;background:#e6eae0;border-radius:28px;padding:38px 4%}svg{position:absolute;right:0;bottom:0;width:57%;height:100%;z-index:-1}h1{font-size:clamp(36px,5vw,65px);margin:20px 0;letter-spacing:-.035em}h2{font-size:31px;margin:12px 0 18px}b{font-size:11px;letter-spacing:1.6px;text-transform:uppercase}progress{display:block;accent-color:#345549;width:220px;height:9px;margin:9px 0}main{display:grid;grid-template-columns:1.8fr 1fr;gap:20px;margin-top:22px;align-items:start}section{background:#fffefa;border:1px solid #e6e4db;border-radius:24px;padding:clamp(20px,3vw,36px);margin-bottom:18px;min-width:0}textarea{width:100%;resize:vertical;padding:14px;border:1px solid #dadfd5;border-radius:14px;background:#faf9f5;min-height:110px;margin:8px 0 14px}summary{cursor:pointer;font-weight:500}details{margin:18px 0;padding:15px;background:#eef1e8;border-radius:14px}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0 20px}.grid button{padding:0;aspect-ratio:1;background:#f2f1eb;border-radius:11px}.grid .done{background:#cee0ca}.grid .on{background:#294c40}input{accent-color:#294c40}input[type=range]{width:100%}label{display:block;margin:10px 0;font-size:15px}.bars{display:flex;height:135px;align-items:end;gap:4px}.bars button{flex:1;background:#afc8b5;padding:0;font-size:11px;border-radius:6px;min-height:18px}p{white-space:pre-line}dialog{border:none;border-radius:22px;max-width:min(440px,92vw);color:inherit;padding:26px}dialog::backdrop{background:#142b2380}nav button{padding:9px 14px}
+@media(max-width:780px){main{display:block}header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center}svg{width:100%;height:48%}article{padding:24px 20px 106px}h1{margin:12px 0}#status{text-align:center}nav button{font-size:13px}strong{font-size:30px}.row{flex-wrap:wrap}}
+</style>
+<header><strong>❋ тише</strong><nav><button>Практика</button><button>Дневник</button><button>Прогресс</button></nav><button id="login">G　Войти через Google</button></header><small id="status">Сохранение на этом устройстве</small>
+<article><svg viewBox="0 0 600 320" preserveAspectRatio="xMaxYMax slice"><defs><linearGradient id="sky"><stop stop-color="#e6eae0"/><stop offset="1" stop-color="#efcbb2"/></linearGradient><filter id="grain"><feTurbulence baseFrequency=".55" numOctaves="3"/></filter></defs><path fill="url(#sky)" d="M0 0H600V320H0Z"/><circle cx="415" cy="136" r="82" fill="#ffebc9"/><path fill="#c4c9ae" d="M0 320Q180 130 300 176T600 80V320"/><path fill="#839c88" d="M0 320Q180 152 338 230T600 150V320"/><path fill="#456959" d="M80 320C320 300 410 162 600 213V320"/><path fill="#2b4a40" d="M280 320Q505 238 600 260V320"/><path stroke="#526151" stroke-width="2" fill="none" d="M256 92q9 0 14 6q4-9 14-10m13-21q7-1 10 4q5-8 12-8"/><path filter="url(#grain)" opacity=".13" d="M0 0H600V320H0Z"/></svg><b>Личная программа　 /　 21 день</b><h1>Возвращение<br>к себе</h1><small id="count"></small><progress max="21"></progress></article>
+<main></main><dialog><h2>Личный дневник</h2><p>После входа записи и отметки этого браузера объединятся с данными выбранного Google-аккаунта. При совпадении поля сохранится более свежая версия. Используй один и тот же аккаунт.</p><p>Файл хранится в скрытой папке приложения на Google Drive. На устройстве останется локальная копия даже после отключения. Используй личное устройство.</p><form method="dialog"><button>Отмена</button><button class="primary" id="auth">Продолжить</button></form></dialog>
+<script>
+const lessons=`Что меня удерживает?|Вспомни последний момент, когда тебя потянуло проверить, как он. Что произошло минутой раньше? Назови чувство и то, что ты надеялась получить от проверки.|Я хотела узнать… А почувствовать мне хотелось…
+Будущее, которое я представляла|Выдели до 25 минут, если есть силы. Напиши несколько строк о совместном будущем, с которым тяжело прощаться. Подчеркни то, чего тебе всё ещё хочется для себя. Заверши простым делом в настоящем.|Мне грустно расставаться с мечтой о… Я по-прежнему хочу…
+Различаю и разделяю|Раздели лист на «моё» и «его». В первую часть внеси свои чувства и решения. Во вторую — выбор, который может сделать только другой человек. Прочти первую часть вслух.|Я отвечаю за… Ему оставляю право…
+Отпускаю нить ожидания|Представь ожидание как нить в ладони. Заметь, как держишь её. Медленно разожми пальцы и оглянись вокруг. Это образ, который можно заменить рисунком.|Когда я отпускаю ожидание, я замечаю…
+Негласный договор|Закончи фразу «Если я достаточно долго буду…, то он…». Вспомни, была ли у вас такая договорённость. Что ты разрешишь себе сделать уже сейчас?|Я больше не обязана… Чтобы позаботиться о себе, я…
+Реальный и желаемый образ|Запиши один конкретный поступок и отдельно то, как хотелось бы, чтобы он поступил. Посмотри, какой из этих двух образов чаще возникает, когда ты скучаешь.|Что произошло… Чего мне хотелось… Что важно для меня в отношениях…
+Возвращаю себе своё|Выбери качество, которое тебе нравилось в себе рядом с ним. Придумай один способ проявить его сегодня. Например, устрой спонтанную прогулку, если скучаешь по своей лёгкости.|Мне нравилось быть… Сегодня я попробую…
+Время для мыслей|Назначь 10 минут днём для размышлений. Если мысль вернётся раньше, запиши пару слов и вернись к делу. В назначенное время реши, хочется ли ещё об этом думать.|Что всё ещё важно спустя несколько часов?
+Пауза перед проверкой|Когда захочется открыть его профиль, отложи телефон на пять минут. Назови вопрос, ответ на который ищешь. Оцени, сможет ли страница дать этот ответ.|Что я надеялась там увидеть?
+Воспоминание без продолжения|Вспомни один приятный эпизод. Заметь момент, когда память превращается в воображаемую следующую встречу. Назови три предмета вокруг себя.|Где закончилось воспоминание и началась фантазия?
+Надежда и планы|Допусти, что будущее пока неизвестно. Выбери один план на выходные, который тебе понравится независимо от того, напишет ли он. Назначь время.|Даже если я продолжаю надеяться, в выходные я…
+Перестаю ждать перемен|Вспомни, каких перемен в его отношении ты ждала. Опиши, как они выглядели бы в поступках. Какие решения доступны тебе при нынешних обстоятельствах?|Если всё останется как сейчас, я выбираю…
+Письмо без отправки|Напиши три коротких абзаца о том, что было дорогим, что ранило и с чем хочется попрощаться. Можно сделать это на бумаге и оставить запись здесь пустой.|Что мне было важно высказать?
+Что изменилось за две недели|Посмотри свои записи. Выбери один случай, когда удалось вернуться к своему делу чуть раньше. Вспомни, что именно помогло.|Мне было труднее всего… Сработало…
+Возвращаю себе внимание|Выбери занятие, на которое давно не хватало времени. Отдай ему 20 минут без телефона. Заметь, в какой момент стало интересно.|Куда я хочу чаще направлять внимание?
+Новое впечатление|Выбери новый маршрут, занятие или незнакомое блюдо. Заметь три детали, которые хотелось бы запомнить для себя.|Больше всего меня удивило…
+Моё желание|Составь список из пяти маленьких желаний. Выбери одно, которое можешь осуществить сегодня самостоятельно.|Сегодня я хочу… Первый шаг…
+Встреча без сравнений|После разговора с кем-то отметь, было ли тебе интересно и комфортно. Если поймаешь себя на сравнении, вернись к конкретным словам собеседника.|Как я чувствовала себя рядом с этим человеком?
+Как выглядит взаимность|Назови три наблюдаемых проявления взаимности в обычную неделю. Подумай, о чём ты хотела бы попросить прямо.|Для меня важно… Я могу попросить об этом так…
+Если снова накроет|Представь непростой вечер. Выбери человека, которому можно написать, и простое действие на первые десять минут. Сохрани этот план.|Когда мне захочется всё проверить, сначала я…
+Мой следующий месяц|Перечитай первую запись. Что теперь видишь иначе? Выбери одну практику на следующую неделю и поставь в календарь приятное событие.|Я беру с собой… Я оставляю… Мой ближайший план…`.split('\n').map(x=>x.split('|'))
+const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('nav button')],key='tishe21.v1',statusEl=$('#status')
+let data=JSON.parse(localStorage.getItem(key)||'{}'),day=1,page=0,token='',busy=false,timer,again=false
+const val=(k,d=day)=>data[d+'_'+k]?.v??'',completed=()=>lessons.filter((_,i)=>val('ok',i+1)).length
+while(day<21&&val('ok'))day++
+function save(k,v){data[day+'_'+k]={v,t:Date.now()};localStorage.setItem(key,JSON.stringify(data));statusEl.textContent='Сохранено на устройстве';clearTimeout(timer);if(token)timer=setTimeout(sync,800)}
+function go(d,p=0){day=d;page=p;render();scrollTo({top:0,behavior:'smooth'})}
+tabs.forEach((t,i)=>t.onclick=()=>go(day,i))
+function render(){
+tabs.forEach((t,i)=>t.className=i===page?'on':'')
+$('#count').textContent=completed()+' из 21 практики · '+Math.round(completed()/21*100)+'%'
+$('progress').value=completed()
+let [title,task,hint]=lessons[day-1],weeks=['Принятие утраты','Работа с ожиданием','Новый опыт']
+let aside='<aside><section><h2>Мой путь</h2>'+weeks.map((w,i)=>'<small>0'+(i+1)+'　'+w+'</small><div class="grid">'+Array.from({length:7},(_,j)=>{let n=i*7+j+1;return '<button class="'+(val('ok',n)?'done ':'')+(day===n?'on':'')+'" onclick="go('+n+')">'+n+'</button>'}).join('')+'</div>').join('')+'<small>Светло-зелёным отмечены завершённые дни. Можно идти в своём темпе.</small></section><section><b>Если стало тяжело</b><p>Можно прерваться. Почувствуй опору под ногами, посмотри вокруг и выбери, что тебе сейчас нужно. Возвращайся, когда будешь готова.</p></section></aside>'
+let body='<b>День '+day+'　 /　 '+weeks[Math.floor((day-1)/7)]+'</b><h2>'+title+'</h2><p>'+task+'</p>'+
+(day<=7?'<details open><summary>Я могу любить, но не ждать</summary><p>«Я признаю свои чувства. Его решения принадлежат ему. Я не знаю, что будет дальше. Сегодня для себя я выберу…»</p>Закончи фразу одним конкретным действием.</details>':'')+
+'<label for="note">'+hint+'</label><textarea id="note" placeholder="Можно начать с пары слов…"></textarea>'+
+(day<=14?'<details open><summary>Трекер · день '+day+' из 14</summary><label>Насколько сильно тянет проверить его страницу или сообщения? <output>'+(val('pull')===''?'Без оценки':val('pull')+'/10')+'</output><input type="range" min="0" max="10" value="'+(Number(val('pull'))||0)+'"></label><small>0 — совсем не тянет　 ·　 10 — очень сильно</small></details>':'')+
+'<b>Сегодня мне удалось</b>'+['Обойтись без поиска информации о нём','Заметить фантазию и вернуться к своим планам','Спросить себя, чего я хочу','Пообщаться без сравнений с ним'].map((s,i)=>'<label><input type="checkbox" data-k="c'+i+'" '+(val('c'+i)?'checked':'')+'> '+s+'</label>').join('')+'<br><div class="row"><button id="finish" class="primary">'+(val('ok')?'✓ Завершено · отменить':'Завершить день')+'</button><button onclick="go('+(day<21?day+1:day)+','+(day===21?2:0)+')">'+(day===21?'Итоги':'Далее')+' →</button></div>'
+if(page===1)body='<h2>Мои записи</h2><div id="entries"></div>'
+if(page===2)body='<h2>Мой прогресс</h2><p>Завершено дней — '+completed()+' из 21</p><b>Желание проверить · 0–10</b><div class="bars">'+lessons.slice(0,14).map((_,i)=>{let v=val('pull',i+1);return '<button onclick="go('+(i+1)+')" style="height:'+(20+10*Number(v))+'px">'+(v===''?'·':Number(v))+'</button>'}).join('')+'</div><div class="row"><small>День 1</small><small>День 14</small></div><p>Точка означает, что оценки пока нет. Нажми на столбик, чтобы открыть день.</p><details><summary>До конца месяца</summary><p>Если захочется, продолжай ещё 9 дней возвращать внимание к своим планам. Замечай воспоминания и оставляй себе выбор, что делать дальше.</p></details>'
+$('main').innerHTML='<section>'+body+'</section>'+aside
+if(page===1){lessons.forEach(([t],i)=>{if(!val('note',i+1))return;let el=document.createElement('details');el.innerHTML='<summary>'+(i+1)+'. '+t+'</summary><p></p><button class="outline" onclick="go('+(i+1)+')">Изменить</button>';el.querySelector('p').textContent=val('note',i+1);$('#entries').append(el)});if(!$('#entries').children.length)$('#entries').textContent='Здесь появятся твои ответы из практик.'}
+if(page)return
+let note=$('#note');note.value=val('note');note.oninput=()=>save('note',note.value)
+document.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>save(c.dataset.k,c.checked))
+let range=$('input[type=range]');if(range)range.oninput=range.onclick=()=>{save('pull',+range.value);$('output').textContent=range.value+'/10'}
+$('#finish').onclick=()=>{save('ok',!val('ok'));render()}
+}
+render()
+const login=$('#login'),msg=s=>statusEl.textContent=s
+login.onclick=()=>{if(token){token='';login.textContent='G　Войти через Google';msg('Синхронизация отключена · локальная копия осталась')}else $('dialog').showModal()}
+$('#auth').onclick=()=>{if(!window.google?.accounts?.oauth2)return msg('Google недоступен. Проверь соединение и повтори вход.')
+google.accounts.oauth2.initTokenClient({client_id:'541432233835-1siplrar98ubutkshremrm9nbcrmrasv.apps.googleusercontent.com',scope:'https://www.googleapis.com/auth/drive.appdata openid email',include_granted_scopes:false,error_callback:()=>msg('Вход прерван'),callback:r=>{if(!r.access_token)return msg('Не удалось подключить Google');token=r.access_token;login.textContent='Отключить Google';sync()}}).requestAccessToken({prompt:'select_account'})}
+async function sync(){
+if(!token)return;if(busy){again=true;return}busy=true;let id=token
+async function api(path,opts={}){if(token!==id)throw Error();let r=await fetch('https://www.googleapis.com/'+path,{...opts,headers:{Authorization:'Bearer '+id,...opts.headers}});if(!r.ok)throw Error(r.status);return r.json()}
+try{msg('Синхронизация…')
+let root='drive/v3/files',name='tishe21-v1.json',list=(await api(root+'?spaces=appDataFolder&q='+encodeURIComponent("trashed=false and name='"+name+"'"))).files
+let changed=false
+for(let f of list){let remote=await api(root+'/'+f.id+'?alt=media');if(token!==id)return
+for(let [k,a] of Object.entries(remote))if(/^([1-9]|1[0-9]|2[01])_(note|pull|ok|c[0-3])$/.test(k)&&a.t>(data[k]?.t||0)){data[k]=a;changed=true}}
+if(changed){localStorage.setItem(key,JSON.stringify(data));if(document.activeElement.tagName!=='TEXTAREA')render()}
+let body=JSON.stringify(data)
+if(list.length)await api('upload/'+root+'/'+list[0].id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body})
+else{let form=new FormData();for(let [k,v] of [['metadata',JSON.stringify({name,parents:['appDataFolder']})],['file',body]])form.append(k,new Blob([v],{type:'application/json'}));await api('upload/'+root+'?uploadType=multipart',{method:'POST',body:form})}
+if(token===id)msg('Google Drive · синхронизировано '+new Date().toLocaleTimeString('ru'))
+}catch(e){if(token===id){if(e.message==='401'){token='';login.textContent='Войти снова'}msg('Данные на устройстве · синхронизация не удалась. Повтори вход.')}}
+finally{busy=false;if(again){again=false;sync()}}}
+window.addEventListener('focus',()=>{if(token)sync()});window.addEventListener('online',sync)
+</script></html>
